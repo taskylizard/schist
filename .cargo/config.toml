@@ -1,0 +1,21 @@
+[profile.dev]
+opt-level = 0
+debug = 1
+split-debuginfo = "unpacked"
+incremental = true
+codegen-units = 256
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 0
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[build]
+rustflags = ["-C", "target-cpu=native"]
+
+[net]
+git-fetch-with-cli = true
